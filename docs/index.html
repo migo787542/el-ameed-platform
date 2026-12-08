@@ -1,1 +1,521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="منصة العميد التعليمية - الأستاذ محمد زكريا">
+  <title>العميد | الأستاذ محمد زكريا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <div class="top-line"></div>
+
+  <header class="header" id="siteHeader">
+    <a class="brand" href="#home">
+      <span class="brand-icon">ع</span>
+      <span>
+        <strong>العميد</strong>
+        <small>الأستاذ محمد زكريا</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="#home">الرئيسية</a>
+      <a href="#grades">الصفوف</a>
+      <a href="#schedule">المواعيد</a>
+      <a href="#resources">المذكرات</a>
+      <a href="#tests">الاختبارات</a>
+      <a href="#honor">لوحة الشرف</a>
+      <a href="#boards">الصبابير</a>
+      <a href="#certificates">الشهادات</a>
+      <a href="#honors-gallery">معرض التكريم</a>
+      <a href="#about">عن الأستاذ</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="settings-btn" id="focusModeBtn" title="وضع التركيز">🎯</button>
+      <button class="settings-btn" id="settingsToggle" title="إعدادات المظهر">⚙</button>
+    </div>
+  </header>
+
+  <aside class="settings-panel" id="settingsPanel">
+    <div class="settings-head">
+      <strong>إعدادات الموقع</strong>
+      <button id="closeSettings">✕</button>
+    </div>
+
+    <p>اختار شكل الموقع</p>
+    <div class="theme-options">
+      <button data-theme="light">☀️ نهاري</button>
+      <button data-theme="dark">🌙 ليلي</button>
+      <button data-theme="comfort">🍂 راحة العين</button>
+    </div>
+
+    <p>حجم الخط</p>
+    <div class="font-controls">
+      <button id="decreaseFont">A-</button>
+      <span id="fontSizeLabel">100%</span>
+      <button id="increaseFont">A+</button>
+    </div>
+  </aside>
+
+  <!-- زر العودة من وضع التركيز -->
+  <button id="exitFocusBtn" class="exit-focus-btn">❌ إنهاء وضع التركيز</button>
+
+  <!-- نافذة عرض الصورة منفردة ومكبرة (Lightbox) -->
+  <div id="imageModal" class="image-modal" onclick="closeImageModal(event)">
+    <div class="image-modal-box">
+      <button class="close-modal-btn" onclick="closeImageModal(event, true)">✕</button>
+      <img id="modalImg" src="" alt="عرض الصورة">
+      <p id="modalCaption"></p>
+    </div>
+  </div>
+
+  <main id="app">
+
+    <!-- الصفحة الرئيسية -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">منصة تعليمية متكاملة</span>
+          <h1>التاريخ مش مجرد<br><span>حكاية.. التاريخ فهم</span></h1>
+          <p>
+            مع الأستاذ محمد زكريا، رحلة ممتعة في عالم التاريخ،
+            شرح مبسط ومتابعة مستمرة لكل طالب.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#grades" class="btn primary">ابدأ رحلتك الدراسية ←</a>
+            <a href="#tests" class="btn secondary">امتحانات الترم الأول</a>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong>7</strong><span>صفوف دراسية</span></div>
+            <div><strong>100%</strong><span>اهتمام بالطالب</span></div>
+            <div><strong>∞</strong><span>طموح ونجاح</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="blue-circle"></div>
+          <div class="teacher-frame">
+            <img src="assets/teacher.png" alt="الأستاذ محمد زكريا"
+              onerror="this.style.display='none';document.getElementById('teacherFallback').style.display='flex'">
+            <div id="teacherFallback" class="teacher-fallback">العميد</div>
+          </div>
+          <div class="floating-card">📚 رحلة في عالم التاريخ</div>
+          <div class="floating-number">🏛️</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-heading">
+          <span class="eyebrow">ابدأ من هنا</span>
+          <h2>اختار صفك الدراسي</h2>
+          <p>كل اللي تحتاجه في مكان واحد.</p>
+        </div>
+        <div class="grades-grid" id="homeGrades"></div>
+        <div class="center">
+          <a href="#grades" class="btn secondary">عرض كل الصفوف</a>
+        </div>
+      </section>
+
+      <section class="features-section">
+        <div class="section-heading">
+          <span class="eyebrow">مميزات المنصة</span>
+          <h2>تجربة تعليمية مختلفة</h2>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🎥</div>
+            <h3>شرح الدروس</h3>
+            <p>مكان منظم لعرض شروحات الدروس ومتابعتها.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📖</div>
+            <h3>المذكرات</h3>
+            <p>ملفات ومذكرات تعليمية تساعدك في المذاكرة مع الصور.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>الاختبارات</h3>
+            <p>تدرب على الأسئلة وراجع معلوماتك باستمرار (محاولة واحدة).</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>لوحة الشرف والتكريم</h3>
+            <p>لوحات شرف أسبوعية وصور تكريم الأوائل والشهادات.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- صفحة الصفوف -->
+    <section class="page" id="grades">
+      <div class="page-banner">
+        <span class="eyebrow">المراحل الدراسية</span>
+        <h1>اختار صفك الدراسي</h1>
+        <p>ادخل على صفك للوصول إلى محتواه التعليمي.</p>
+      </div>
+      <div class="grades-grid" id="allGrades"></div>
+    </section>
+
+    <!-- صفحة الصف الواحد -->
+    <section class="page" id="grade">
+      <button class="back-btn" id="backToGrades">← العودة للصفوف</button>
+      <div class="page-banner grade-banner">
+        <span class="eyebrow">الصف الدراسي</span>
+        <h1 id="gradeTitle">الصف الدراسي</h1>
+        <p>هنا هتلاقي الدروس والمذكرات والاختبارات الخاصة بصفك.</p>
+      </div>
+
+      <div class="grade-tools">
+        <input type="search" id="lessonSearch" placeholder="ابحث عن درس أو محتوى...">
+      </div>
+
+      <div class="grade-content-grid" id="gradeContentGrid">
+        <article class="feature-card">
+          <div class="feature-icon">🎥</div>
+          <h3>الدروس والشرح</h3>
+          <p>تابع فيديوهات الشرح المبسطة لكل وحدة دراسية.</p>
+        </article>
+        <article class="feature-card clickable-card" onclick="location.hash='resources'">
+          <div class="feature-icon">📚</div>
+          <h3>المذكرات والملفات</h3>
+          <p>تحميل ملازم وملخصات الترم الأول وتصفح الصور التعليمية.</p>
+        </article>
+        <article class="feature-card clickable-card" onclick="location.hash='tests'">
+          <div class="feature-icon">📝</div>
+          <h3>اختبارات الترم الأول</h3>
+          <p>اضغط هنا للتوجه لاختبارات وتدريبات التاريخ التفاعلية.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة المواعيد كاملة -->
+    <section class="page" id="schedule">
+      <div class="page-banner">
+        <span class="eyebrow">نظم وقتك</span>
+        <h1>جدول الحصص</h1>
+        <p>تابع مواعيد حصصك باستمرار.</p>
+      </div>
+
+      <div class="schedule-grid">
+        <article class="schedule-card">
+          <span class="day">السبت</span>
+          <h3>أولى ثانوي</h3>
+          <div class="time">🕒 3:00 مساءً</div>
+        </article>
+
+        <article class="schedule-card">
+          <span class="day">الخميس</span>
+          <h3>تانية إعدادي</h3>
+          <div class="time">🕒 3:45 مساءً</div>
+        </article>
+
+        <article class="schedule-card">
+          <span class="day">الخميس</span>
+          <h3>أولى إعدادي</h3>
+          <div class="time">🕒 4:30 مساءً</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة المذكرات وصور المنهج (كل صورة منفردة وقابلة للفتح) -->
+    <section class="page" id="resources">
+      <div class="page-banner">
+        <span class="eyebrow">مصادر التعلم (الترم الأول)</span>
+        <h1>المذكرات والملفات التعليمية</h1>
+        <p>قم بتحميل ملازم الشرح وافتح أي صورة منفردة لمشاهدتها بوضوح.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3>مذكرة التاريخ - أولى ثانوي (الترم الأول كامل)</h3>
+          <p>شرح مبسط، خرائط تاريخية، وأسئلة نظام حديث شاملة.</p>
+          <a class="btn primary full-btn" href="#" onclick="alert('جاري تحميل مذكرة الترم الأول PDF...'); return false;">📥 تحميل المذكرة (PDF)</a>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📖</div>
+          <h3>ملخص شخصيات وعصور الترم الأول</h3>
+          <p>أهم الأحداث والمعارك وشخصيات المنهج في ورقتين ملخصتين.</p>
+          <a class="btn primary full-btn" href="#" onclick="alert('جاري تحميل الملخص PDF...'); return false;">📥 تحميل الملخص (PDF)</a>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <h2>صور المنهج والملخصات (عرض منفرد)</h2>
+        <p>اضغط على أي صورة لفتحها بمفردها ومشاهدتها بحجم كبير</p>
+      </div>
+
+      <div class="single-photo-stack">
+        <article class="single-photo-card" onclick="openImageModal('assets/lesson-agriculture.webp', 'الوحدة الثانية - الدرس الثاني: الحياة الاقتصادية (الحياة الزراعية)')">
+          <img src="assets/lesson-agriculture.webp" alt="الحياة الزراعية" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>الحياة الزراعية في مصر الفرعونية</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+
+        <article class="single-photo-card" onclick="openImageModal('assets/4e29db54-2836-45a3-a3c4-f82759a07a84.jfif', 'الوحدة الثانية - الدرس الثاني: دور الدولة ومشروع سد اللاهون')">
+          <img src="assets/4e29db54-2836-45a3-a3c4-f82759a07a84.jfif" alt="دور الدولة ومشروع سد اللاهون" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>دور الدولة في التنمية الزراعية ومشروع سد اللاهون</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة الاختبارات -->
+    <section class="page" id="tests">
+      <div class="page-banner">
+        <span class="eyebrow">اختبر نفسك (الترم الأول)</span>
+        <h1>امتحانات الترم الأول التفاعلية</h1>
+        <p>كل امتحان يتكون من 15 سؤالاً (13 اختيار + 2 مقالي مع إملاء صوتي). متاح محاولة واحدة فقط.</p>
+      </div>
+
+      <div class="achievements-panel">
+        <h3><span>🏆</span> لوحة إنجازاتي الشخصية</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <small>أعلى درجة</small>
+            <strong id="statHighest">0 / 15</strong>
+          </div>
+          <div class="stat-box">
+            <small>آخر درجة</small>
+            <strong id="statLatest">0 / 15</strong>
+          </div>
+          <div class="stat-box">
+            <small>متوسط الدرجات</small>
+            <strong id="statAverage">0%</strong>
+          </div>
+          <div class="stat-box">
+            <small>مؤشر التطور</small>
+            <strong id="statProgress">🌱 ابدأ الآن</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="testsContainer">
+        <div class="section-heading">
+          <h2>امتحانات مادة التاريخ - أولى ثانوي (الترم الأول)</h2>
+          <p>اختر الامتحان وابدأ التحدي الآن</p>
+        </div>
+        <div class="grades-grid" id="testsListGrid"></div>
+      </div>
+
+      <div id="activeTestContainer" class="active-test-box">
+        <div class="active-test-header">
+          <h2 id="activeTestTitle">عنوان الاختبار</h2>
+          <button class="btn secondary" id="backToTestsList">← العودة للاختبارات</button>
+        </div>
+        <div id="questionBox"></div>
+      </div>
+    </section>
+
+    <!-- صفحة لوحة الشرف (صور لوحات الشرف منفردة وقابلة للفتح) -->
+    <section class="page" id="honor">
+      <div class="page-banner">
+        <span class="eyebrow">أبطال منصة العميد</span>
+        <h1>لوحة الشرف الأسبوعية</h1>
+        <p>اضغط على أي لوحة شرف لفتحها منفردة ومشاهدتها بوضوح كامل.</p>
+      </div>
+
+      <div class="single-photo-stack">
+        <article class="single-photo-card" onclick="openImageModal('assets/d7740ac1-fa7d-4269-901e-24d5a87d3e85.jfif', 'لوحة الشرف الأسبوعية - 1')">
+          <img src="assets/d7740ac1-fa7d-4269-901e-24d5a87d3e85.jfif" alt="لوحة الشرف 1" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>لوحة الشرف الأسبوعية (السبورة الأولى)</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+
+        <article class="single-photo-card" onclick="openImageModal('assets/6c5f0018-209c-4dd1-9a8b-6ec4191af2a1.jfif', 'لوحة الشرف الأسبوعية - 2')">
+          <img src="assets/6c5f0018-209c-4dd1-9a8b-6ec4191af2a1.jfif" alt="لوحة الشرف 2" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>لوحة الشرف الأسبوعية (السبورة الثانية)</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة الصبابير و QR Codes حقيقية -->
+    <section class="page" id="boards">
+      <div class="page-banner">
+        <span class="eyebrow">السبورات والملخصات</span>
+        <h1>صبابير الشرح و QR Codes</h1>
+        <p>امسح كود الـ QR بالكاميرا للوصول المباشر للواتساب أو الموقع، وتصفح الصبابير منفردة.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="feature-card qr-card">
+          <div class="qr-emoji">💬</div>
+          <h3>QR Code واتساب الأستاذ</h3>
+          <p>وجّه كاميرا الهاتف لفتح محادثة الواتساب مباشرة.</p>
+          <div class="qr-box">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/201225500548" alt="QR واتساب">
+          </div>
+          <a href="https://wa.me/201225500548" target="_blank" rel="noopener" class="btn secondary">فتح واتساب مباشرة</a>
+        </article>
+
+        <article class="feature-card qr-card">
+          <div class="qr-emoji">🌐</div>
+          <h3>QR Code منصة العميد</h3>
+          <p>وجّه كاميرا الهاتف لفتح رابط الموقع فوراً.</p>
+          <div class="qr-box">
+            <img id="siteQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://el-ameed.com" alt="QR الموقع">
+          </div>
+          <a href="#home" class="btn secondary">الذهاب للرئيسية</a>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <h2>صبابير الشرح (عرض منفرد)</h2>
+        <p>اضغط على أي سبورة لفتحها منفردة وتفقد تفاصيل الشرح</p>
+      </div>
+
+      <div class="single-photo-stack">
+        <article class="single-photo-card" onclick="openImageModal('assets/4f22afa1-391d-467a-be20-0dd869c71fc2.jfif', 'سبورة حصة: الوحدة الثانية - ملامح من تاريخ مصر القديمة')">
+          <img src="assets/4f22afa1-391d-467a-be20-0dd869c71fc2.jfif" alt="سبورة الشرح" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>سبورة حصة: ملامح من تاريخ مصر القديمة</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة الشهادات (كل شهادة منفردة وقابلة للفتح) -->
+    <section class="page" id="certificates">
+      <div class="page-banner">
+        <span class="eyebrow">تقدير وتكريم</span>
+        <h1>شهادات التقدير والتميز</h1>
+        <p>اضغط على أي شهادة لفتحها منفردة ومشاهدتها بوضوح.</p>
+      </div>
+
+      <div class="single-photo-stack">
+        <article class="single-photo-card" onclick="openImageModal('assets/c9d6857c-6eb4-4019-9008-a8f9f4a920e0.jfif', 'شهادات تفوق الطلاب')">
+          <img src="assets/c9d6857c-6eb4-4019-9008-a8f9f4a920e0.jfif" alt="شهادات تفوق الطلاب" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>شهادات تفوق الطلاب - أ/ محمد زكريا</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+
+        <article class="single-photo-card" onclick="openImageModal('assets/771f834c-b5b9-4b80-8ce5-e42bcb36b09f.jfif', 'شهادة تفوق الطالب مجد الدين محمد')">
+          <img src="assets/771f834c-b5b9-4b80-8ce5-e42bcb36b09f.jfif" alt="شهادة تفوق" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>شهادة تفوق وامتياز</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+
+        <article class="single-photo-card" onclick="openImageModal('assets/certificate-old.jfif', 'شهادة تفوق - نسخة إضافية')">
+          <img src="assets/certificate-old.jfif" alt="شهادة تفوق" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>شهادة تفوق (نسخة إضافية)</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+
+        <article class="single-photo-card" onclick="openImageModal('assets/c08ddc83-c105-45cd-bea1-613b999bc392.jfif', 'شهادة شكر وتقدير')">
+          <img src="assets/c08ddc83-c105-45cd-bea1-613b999bc392.jfif" alt="شهادة شكر وتقدير" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>شهادة شكر وتقدير</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة معرض التكريم (القسم الجديد لصور المتكرمين والشهادات) -->
+    <section class="page" id="honors-gallery">
+      <div class="page-banner">
+        <span class="eyebrow">لحظات الفخر والتميز</span>
+        <h1>معرض التكريم</h1>
+        <p>صور تكريم الطلاب المتفوقين وحصولهم على الشهادات — اضغط على أي صورة لفتحها منفردة.</p>
+      </div>
+
+      <div class="single-photo-stack">
+        <article class="single-photo-card" onclick="openImageModal('assets/336f89ae-0f0e-45de-ae49-fbaab6e79035.jfif', 'تكريم الطلاب المتميزين بالشهادات')">
+          <img src="assets/336f89ae-0f0e-45de-ae49-fbaab6e79035.jfif" alt="تكريم الطلاب" onerror="this.parentElement.style.display='none'">
+          <div class="photo-card-footer">
+            <h3>تكريم أبطال الدفعة وتسليم الشهادات</h3>
+            <span>🔍 اضغط لفتح الصورة منفردة</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- صفحة عن الأستاذ -->
+    <section class="page" id="about">
+      <div class="page-banner">
+        <span class="eyebrow">تعرف علينا</span>
+        <h1>الأستاذ محمد زكريا</h1>
+        <p>العميد – رحلة تعليمية هدفها الفهم والتميز.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-photo">
+          <img src="assets/teacher.png" alt="الأستاذ محمد زكريا">
+        </div>
+        <div>
+          <span class="eyebrow">العميد</span>
+          <h2>الأستاذ محمد زكريا</h2>
+          <p>
+            أهلًا بيكم في منصة العميد التعليمية.
+            هدفنا إن التاريخ يكون مادة مفهومة وممتعة،
+            وإن كل طالب يقدر يتعلم ويتطور خطوة بخطوة.
+          </p>
+          <a class="btn primary" href="#contact">تواصل معنا</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحة التواصل -->
+    <section class="page" id="contact">
+      <div class="page-banner">
+        <span class="eyebrow">يسعدنا تواصلك</span>
+        <h1>تواصل معنا</h1>
+        <p>لو عندك استفسار، تقدر تتواصل معنا.</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <h2>واتساب الأستاذ</h2>
+        <p>للاستفسار والتواصل بخصوص الحصص.</p>
+        <a class="btn primary" href="https://wa.me/201225500548" target="_blank" rel="noopener">
+          تواصل عبر واتساب
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="siteFooter">
+    <div class="brand footer-brand">
+      <span class="brand-icon">ع</span>
+      <span><strong>العميد</strong><small>الأستاذ محمد زكريا</small></span>
+    </div>
+    <p>© 2026 جميع الحقوق محفوظة لمنصة العميد التعليمية</p>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/201225500548"
+    target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" id="floatingWhatsapp">☏</a>
+
+  <button class="ask-ai" id="askAI">🤖 اسأل ChatGPT</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
